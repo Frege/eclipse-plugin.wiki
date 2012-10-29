@@ -21,11 +21,8 @@ The fregIDE is hopefully already usable, but in an early stage of development. C
 ##Prerequisites
 
    * JRE 1.7 (no JDK required)
-   * Eclipse 3.7
+   * Eclipse 3.7, 4.2 (different versions may also work, listed ones are known to work)
 
-(I see the possibility that one could get that running with a 
-lower JRE and Eclipse version, for example Eclipse 3.5 with JRE 1.6.
-If you are bound to an environment that does not match the above and want to give it a try, contact me.)
 
 The Frege programs developed in Eclipse will not depend on any Eclipse libraries. To run them apart from Eclipse, you'll still need Frege runtime classes. You can either use the ones that come with the Eclipse plugin (they will be in a file named `frege.ide_3.`_xx_._vvv_`.jar` located somewhere below the eclipse plugin directory) or download a binary compatible `frege3.`_xx_._vvv_`.jar` from the download page.
 
