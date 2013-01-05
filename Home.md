@@ -14,6 +14,7 @@ The fregIDE is hopefully already usable, but in an early stage of development. C
   * Mouse over navigation
   * Editor actions to support funny glyphs
   * Live error markers in the editor
+  * Code completion
   * Project build, i.e. compilation of Frege files
   * Compilation populates the problem view with errors, warnings and hints and the editor with persistent markers.
   * Run programs through JDT Run Configurations
