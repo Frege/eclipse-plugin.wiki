@@ -4,9 +4,13 @@ From version 3.20.131 on, we have Content Proposals (aka code completion or code
 
 This document describes the proposals available in detail and gives some tips and tricks.
 
-# Activation
+# Activation and Handling
 
-The proposals can be required by typing Ctrl+Space in the editor.
+A proposal list can be required by typing Ctrl+Space in the editor. A popup list with one or more proposals will appear. As you browse through the list with the cursor keys, additional information is shown, depending on the proposal selected. Most often you see the type and documentation of the selected item.
+
+Once you decide in favor of a proposal, hit Enter. The popup closes and you find some text inserted near the text cursor. You can always undo the change with Ctrl+Z.
+
+If you don't want any of the proposals, hit Esc. The list vanishes and you can continue typing.
 
 # General Information
 
