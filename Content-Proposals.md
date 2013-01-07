@@ -1,0 +1,65 @@
+# Introduction
+
+From version 3.20.131 on, we have Content Proposals (aka code completion or code assist) available in the FregIDE.
+
+This document describes the proposals available in detail and gives some tips and tricks.
+
+# Activation
+
+The proposals can be required by typing Ctrl+Space in the editor.
+
+# General Information
+
+It is important to understand that the quality of the proposals offered depends on 
+
+1. the token(s) before the text cursor
+1. the state of the parser/compiler. 
+
+Generally, proposals work best the more information the compiler has collected. However, in the interest of speedy responsiveness and stable compilation that relies, in each pass, on certain assumptions guaranteed by error free predecessor passes, errors are diagnosed as early as possible and subsequent passes are not run.
+
+For example, it makes no sense to do type inference if there are syntax errors.
+
+To be sure, in an IDE, the compiler state (i.e. the number of successful passes) may vary with each character typed. To smooth this a bit, there is a mechanism to keep the information gathered in earlier parses. Yet, this also presupposes that there was at least one error free compiler run.
+
+Here is the list of error categories in the order of detection by the compiler:
+
+1. Lexical errors, like missing termination of quoted constructs and block comments.
+2. Failed module imports.
+3. Syntax errors.
+4. Different number of patterns in equations for the same name.
+5. Name resolution errors, illegal names in record patterns and record constructors.
+6. Type class errors, kind errors and instance errors
+7. Type errors.
+
+In the following sections, we will assume an error free state unless stated otherwise.
+
+# Templates and Proposals
+
+## Module Template
+
+If the file is empty and you invoke content assist, a _module template_ is offered. Accept this by hitting Enter and you get the following code:
+
+    --- This is an undocumented module
+    module Proposed where
+    
+    import Data.List
+
+The import is merely there to avoid a syntax error, since a module must at least have one definition.
+
+If the file is not empty and you nevertheless get the module template, you probably have lexical errors that prevented the scanner from delivering a token list.
+
+## Import Proposal
+
+Type import  (with trailing space), then invoke content assist. You get a list with possible (and impossible) module names. This proposal is currently not of much help, as there is no way to suggest the beginning of a module name.
+
+## Member Proposals
+
+These proposals work on a literal or an identifier immediately followed by a dot and optional by some more letters. It selects functions that may be applicable to the value before the dot based on its type.
+
+It is sometimes a good idea to wait a second before entering the dot so as to give the type checker the opportunity to find out the type of the identifier. (This is not an issue with literals, of course.)
+
+Remember, typing interrupts the compiler, and it might not have proceeded to type checking yet. And oftentimes, the typing of the dot will lead to a syntax error so that it gives up early.
+
+If you know or guess the first letter(s), you can also enter them. This will narrow the result list accordingly, and it will not be a syntax error. 
+
+You can go left and right using the cursor keys while the proposal list is displayed, this will update the proposals accordingly, and the result is sometimes better as the type checker has proceeded to the function you're in.
