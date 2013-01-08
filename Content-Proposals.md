@@ -117,7 +117,7 @@ The second example works only when the type constructor of the type of `var` is 
 
 The third example works only when the type of `fun` is known and if it is a function with a result type whose type constructor is known. It proposes a case expression that scrutinizes the result of application of `fun` to the correct number of arguments and leaves the cursor ready for typing of the arguments.
 
-## Name completion proposal
+## Name Completion Proposal
 
     Jus¦
     Prel¦
@@ -128,6 +128,16 @@ This helps to complete the name one is just typing. It finds constructors, names
 The first example will most probably offer `Just` and the second `Prelude`, while the third one will also look for local names (like function arguments, where/let or pattern bound names) defined nearby. 
 
 The local names offered may not be valid at the current position, the content assistant has no idea about scoping. Yet the heuristic is good enough to identify names you should have in memory anyway.
+
+## Multiple Proposals
+
+The alert reader will have recognized that in situations like
+
+    foo¦
+
+there is more than one proposal possible. In such situations, the possible proposals will be concatenated.
+
+In the example, one could get a case expression proposal, and name completion proposals.
 
 ## Default Proposal
 
