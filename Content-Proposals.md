@@ -6,11 +6,11 @@ This document describes the proposals available in detail and gives some tips an
 
 # Activation and Handling
 
-A proposal list can be required by typing Ctrl+Space in the editor. A popup list with one or more proposals will appear. As you browse through the list with the cursor keys, additional information is shown, depending on the proposal selected. Most often you see the type and documentation of the selected item.
+A proposal list can be required by typing `Ctrl+Space` in the editor. A popup list with one or more proposals will appear. As you browse through the list with the cursor keys, additional information is shown, depending on the proposal selected. Most often you see the type and documentation of the selected item.
 
-Once you decide in favor of a proposal, hit Enter. The popup closes and you find some text inserted near the text cursor. You can always undo the change with Ctrl+Z.
+Once you decide in favor of a proposal, hit `Enter`. The popup closes and you find some text inserted near the text cursor. You can always undo the change with `Ctrl+Z`.
 
-If you don't want any of the proposals, hit Esc. The list vanishes and you can continue typing.
+If you don't want any of the proposals, hit `Esc`. The list vanishes and you can continue typing.
 
 # General Information
 
@@ -39,13 +39,13 @@ In the following sections, we will assume an error free state unless stated othe
 
     example ¦
 
-where the broken vertical bar stands for the text cursor at the moment when you hit Ctrl+Space. Note that white space is significant. The usage hint above would tells us that we can invoke a certain member proposal if there is an identifier and (some) space before the cursor.
+where the broken vertical bar stands for the text cursor at the moment when you hit `Ctrl+Space`. Note that white space is significant. The usage hint above would tells us that we can invoke a certain member proposal if there is an identifier and (some) space before the cursor.
 
 # Templates and Proposals
 
 ## Module Template
 
-If the file is empty and you invoke content assist, a _module template_ is offered. Accept this by hitting Enter and you get the following code:
+If the file is empty and you invoke content assist, a _module template_ is offered. Accept this by hitting `Enter` and you get the following code:
 
     --- This is an undocumented module
     module Proposed where
@@ -60,7 +60,7 @@ If the file is not empty and you nevertheless get the module template, you proba
 
     import ¦
 
-Type import  (with trailing space), then invoke content assist. You get a list with possible (and impossible) module names. This proposal is currently not of much help, as there is no way to suggest the beginning of a module name.
+The proposal is a list with possible (and impossible) module names. This proposal is currently not of much help, as there is no way to suggest the beginning of a module name.
 
 ## Member Proposals
 
@@ -70,17 +70,17 @@ Type import  (with trailing space), then invoke content assist. You get a list w
     "foo".to¦
 
 
-These proposals work on a literal or an identifier immediately followed by a dot and optional by some more letters. It selects functions that may be applicable to the value before the dot, based on the values type.
+These proposals work on a literal or an identifier immediately followed by a dot and optional by some more letters. It offers type member functions (such as field names) that may be applicable to the value before the dot, based on the values type.
 
 It is sometimes a good idea to wait a second before entering the dot so as to give the type checker the opportunity to find out the type of the identifier. (This is not an issue with literals, of course.)
 
 Remember, typing interrupts the compiler, and it might not have proceeded to type checking yet. And oftentimes, the typing of the dot will lead to a syntax error so that it gives up early.
 
-If you know or guess the first letter(s), you can also enter them. This will narrow the result list accordingly, and it will not be a syntax error. 
+If you know or guess the first letter(s), you can also enter them. This will narrow the result list accordingly, and it will not be a syntax error nor hinder type inference. 
 
 You can go left and right using the cursor keys while the proposal list is displayed, this will update the proposals accordingly, and the result is sometimes better, as the type checker meanwhile may have reached the function you're in.
 
-It happens that the type of the item is not known (yet), or that it simply does not have a type that allows member proposals. For example
+It can happen that the type of the item is not known (yet), or that it simply does not have a type that allows member proposals. For example
 
     bar x = x.¦
 
@@ -91,7 +91,7 @@ Here, a list of all known type class members is displayed instead, which makes s
    List.gr¦  
    Maybe.¦  
    
-They work like member proposals, only for fixed types, and also for name spaces. The first usage example would you let choose between group and groupBy if Data.List was imported. The second one displays all functions and constructors that live in the namespace of type Maybe.
+They work like member proposals, only for fixed types, and also for name spaces. The first usage example would you let choose between `group` and `groupBy` if `Data.List` was imported. The second one displays all functions and constructors that live in the namespace of type `Maybe`.
 
 ## Function Equation Proposal
 
@@ -111,6 +111,9 @@ This proposal looks at the type defined for a name (which must be the first toke
     var¦
     fun¦
 
-The first example proposes a case expression that scrutinizes a value of the given type, here Maybe. On acceptance of the proposal, the type name will be replaced by the case expression, and the cursor is between case and of, ready to type the expression to be scrutinized.
+The first example proposes a case expression that scrutinizes a value of the given type, here `Maybe`. On acceptance of the proposal, the type name will be replaced by the case expression, and the cursor is between **case** and **of**, ready to type the expression to be scrutinized.
+
 The second example works only when the type constructor of the type of `var` is known and proposes a case expression that scrutinizes `var`.
+
 The third example works only when the type of `fun` is known and if it is a function with a result type whose type constructor is known. It proposes a case expression that scrutinizes the result of application of `fun` to the correct number of arguments and leaves the cursor ready for typing of the arguments.
+
