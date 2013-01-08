@@ -14,7 +14,7 @@ The fregIDE is hopefully already usable, but in an early stage of development. C
   * Mouse over navigation
   * Editor actions to support funny glyphs
   * Live error markers in the editor
-  * Code completion
+  * [Code completion](https://github.com/Frege/eclipse-plugin/wiki/Content-Proposals)
   * Project build, i.e. compilation of Frege files
   * Compilation populates the problem view with errors, warnings and hints and the editor with persistent markers.
   * Run programs through JDT Run Configurations
@@ -71,7 +71,8 @@ An update is performed like an installation. Eclipse will recognize automaticall
   * Create a source file with extension `.fr` and begin editing.
   * For utilizing the navigation feature with regard to the standard library, create a dedicated Frege Project in the workspace, and unpack the source files from libsources`*`.zip available from download site. Note that release numbers of fregIDE and libsources must match exactly.
   * Code completion and content proposals (invoked normally by CTRL+Space) work the better the fewer
-errors are currently flagged. I'll probably write a separate wiki page to describe the details later.
+errors are currently flagged. Please find the [details here]
+(https://github.com/Frege/eclipse-plugin/wiki/Content-Proposals).
 
 
 ##Known Issues
