@@ -117,3 +117,26 @@ The second example works only when the type constructor of the type of `var` is 
 
 The third example works only when the type of `fun` is known and if it is a function with a result type whose type constructor is known. It proposes a case expression that scrutinizes the result of application of `fun` to the correct number of arguments and leaves the cursor ready for typing of the arguments.
 
+## Name completion proposal
+
+    Jus¦
+    Prel¦
+    x¦
+
+This helps to complete the name one is just typing. It finds constructors, namespaces, types, functions or variables that start with the given prefix.
+
+The first example will most probably offer `Just` and the second `Prelude`, while the third one will also look for local names (like function arguments, where/let or pattern bound names) defined nearby. 
+
+The local names offered may not be valid at the current position, the content assistant has no idea about scoping. Yet the heuristic is good enough to identify names you should have in memory anyway.
+
+## Default Proposal
+
+If none of the above rules fired, the default proposal pops up, which contains simply all items the compiler knows about. This is not terribly helpful, but may evoke some inspiration.
+
+## Your Proposal?
+
+If you have an idea for a proposal, don't hesitate to open an 
+[enhancement issue](https://github.com/Frege/frege/issues?sort=updated&state=open). 
+
+Or, better yet, why not write your own!?
+The code is in `frege/compiler/EclipseUtil.fr`, look for function `proposeContent`.
