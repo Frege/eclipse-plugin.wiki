@@ -105,3 +105,12 @@ This proposal looks at the type defined for a name (which must be the first toke
     foo (Just _) true  = undefined    -- TODO: complete code
     foo (Just _) false  = undefined    -- TODO: complete code
 
+## Case Expression Proposal
+
+    Maybe¦
+    var¦
+    fun¦
+
+The first example proposes a case expression that scrutinizes a value of the given type, here Maybe. On acceptance of the proposal, the type name will be replaced by the case expression, and the cursor is between case and of, ready to type the expression to be scrutinized.
+The second example works only when the type constructor of the type of `var` is known and proposes a case expression that scrutinizes `var`.
+The third example works only when the type of `fun` is known and if it is a function with a result type whose type constructor is known. It proposes a case expression that scrutinizes the result of application of `fun` to the correct number of arguments and leaves the cursor ready for typing of the arguments.
