@@ -35,7 +35,11 @@ Here is the list of error categories in the order of detection by the compiler:
 6. Type class errors, kind errors and instance errors
 7. Type errors.
 
-In the following sections, we will assume an error free state unless stated otherwise.
+In the following sections, we will assume an error free state unless stated otherwise. We will give usage hints in the form
+
+    example ¦
+
+where the broken vertical bar stands for the text cursor at the moment when you hit Ctrl+Space. Note that white space is significant. The usage hint above would tells us that we can invoke a certain member proposal if there is an identifier and (some) space before the cursor.
 
 # Templates and Proposals
 
@@ -54,11 +58,19 @@ If the file is not empty and you nevertheless get the module template, you proba
 
 ## Import Proposal
 
+    import ¦
+
 Type import  (with trailing space), then invoke content assist. You get a list with possible (and impossible) module names. This proposal is currently not of much help, as there is no way to suggest the beginning of a module name.
 
 ## Member Proposals
 
-These proposals work on a literal or an identifier immediately followed by a dot and optional by some more letters. It selects functions that may be applicable to the value before the dot based on its type.
+    name.¦
+    name.prefix¦
+    42.¦
+    "foo".to¦
+
+
+These proposals work on a literal or an identifier immediately followed by a dot and optional by some more letters. It selects functions that may be applicable to the value before the dot, based on the values type.
 
 It is sometimes a good idea to wait a second before entering the dot so as to give the type checker the opportunity to find out the type of the identifier. (This is not an issue with literals, of course.)
 
@@ -66,4 +78,30 @@ Remember, typing interrupts the compiler, and it might not have proceeded to typ
 
 If you know or guess the first letter(s), you can also enter them. This will narrow the result list accordingly, and it will not be a syntax error. 
 
-You can go left and right using the cursor keys while the proposal list is displayed, this will update the proposals accordingly, and the result is sometimes better as the type checker has proceeded to the function you're in.
+You can go left and right using the cursor keys while the proposal list is displayed, this will update the proposals accordingly, and the result is sometimes better, as the type checker meanwhile may have reached the function you're in.
+
+It happens that the type of the item is not known (yet), or that it simply does not have a type that allows member proposals. For example
+
+    bar x = x.¦
+
+Here, a list of all known type class members is displayed instead, which makes sense in the situation. As usual, the list can be restricted by typing some prefix characters.
+
+## Namespace Proposals
+
+   List.gr¦  
+   Maybe.¦  
+   
+They work like member proposals, only for fixed types, and also for name spaces. The first usage example would you let choose between group and groupBy if Data.List was imported. The second one displays all functions and constructors that live in the namespace of type Maybe.
+
+## Function Equation Proposal
+
+    foo :: Maybe a -> Bool -> String
+    ¦
+
+This proposal looks at the type defined for a name (which must be the first token on its line) and derives a skeleton of function definitions. For the example above one would get:
+
+    foo Nothing true  = undefined    -- TODO: complete code
+    foo Nothing false  = undefined    -- TODO: complete code
+    foo (Just _) true  = undefined    -- TODO: complete code
+    foo (Just _) false  = undefined    -- TODO: complete code
+
