@@ -68,7 +68,7 @@ An update is performed like an installation. Eclipse will recognize automaticall
     were errors during installation of the Frege IDE.
   * Create a Java project. 
   * From the context menu of the project, select `Enable Frege Builder`. This will add a library named `frege.ide_3.`_xx_._vvv_`.jar` to the _Referenced Libraries_ of the project.
-  * Create a source file with extension `.fr` and begin editing.
+  * Create a source file with extension `.fr` and begin editing. Please make sure you don't mix [tabs and spaces](https://github.com/Frege/eclipse-plugin/wiki/Beware-of-Tabs).
   * For utilizing the navigation feature with regard to the standard library, create a dedicated Frege Project in the workspace, and unpack the source files from libsources`*`.zip available from download site. Note that release numbers of fregIDE and libsources must match exactly.
   * Code completion and content proposals (invoked normally by CTRL+Space) work the better the fewer
 errors are currently flagged. Please find the [details here]
