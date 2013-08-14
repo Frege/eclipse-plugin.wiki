@@ -48,9 +48,11 @@ where the broken vertical bar stands for the text cursor at the moment when you 
 If the file is empty and you invoke content assist, a _module template_ is offered. Accept this by hitting `Enter` and you get the following code:
 
     --- This is an undocumented module
-    module Proposed where
+    module _Proposed_ where
     
     import Data.List
+
+The content proposer will guess at a module name that makes sense, based on the file name and the source directories defined in the project.
 
 The import is merely there to avoid a syntax error, since a module must at least have one definition.
 
@@ -59,8 +61,10 @@ If the file is not empty and you nevertheless get the module template, you proba
 ## Import Proposal
 
     import ¦
+    import fre¦
 
-The proposal is a list with possible (and impossible) module names. This proposal is currently not of much help, as there is no way to suggest the beginning of a module name.
+The proposal is a list with possible module names to complete the import declaration. The first form is  not of much help, as there is just too much returned. The second form restricts the search to module names where the first component starts with `fre`. The filter does work on the first component only, currently.
+
 
 ## Member Proposals
 
