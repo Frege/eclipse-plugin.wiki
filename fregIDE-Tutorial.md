@@ -1,4 +1,4 @@
-This tutorial will you walk through the installation and initial project set-up.
+This tutorial will walk you through the installation and initial project set-up.
 
 ##Introduction
 
