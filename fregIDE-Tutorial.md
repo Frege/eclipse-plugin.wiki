@@ -95,4 +95,4 @@ Usage issues:
 
   * When opening a Frege file, the plugin will type check the source code. This may take a few seconds, especially when Eclipse was just started up and the frege compiler code is not "warm" yet. Later on, you wont even notice.
   * When you feel that the GUI is getting too slow, you probably have several thousand lines of source code in the editor window. Time to think about modularization!
-  * When editing module A that imports module B, changes in the source code of B will not be recognized until B is recompiled and the editor window of A is closed and re-opened again.
+  * When editing module A that imports module B, changes in the source code of B will not be recognized until B is recompiled and the editor of A is refreshed by clicking the `Refresh` button in the task bar while A is active.
