@@ -62,9 +62,12 @@ If the file is not empty and you nevertheless get the module template, you proba
 
     import ¦
     import fre¦
+    import frege.¦
+    import Da¦
+    import Data.L¦
 
-The proposal is a list with possible module names to complete the import declaration. The first form is  not of much help, as there is just too much returned. The second form restricts the search to module names where the first component starts with `fre`. The filter does work on the first component only, currently.
-
+The proposal is a list with possible module name parts to complete the import declaration. It does understand abbreviated names like `Data.List`. Without a restriction, it gives all names possible on that
+level (1st and 3rd example).
 
 ## Member Proposals
 
