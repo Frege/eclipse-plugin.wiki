@@ -169,4 +169,4 @@ If you have an idea for a proposal, don't hesitate to open an
 [enhancement issue](https://github.com/Frege/frege/issues?sort=updated&state=open). 
 
 Or, better yet, why not write your own!?
-The code is in `frege/compiler/EclipseUtil.fr`, look for function `proposeContent`.
+The code is in `frege/ide/Utilities.fr`, look for function `proposeContent`.
