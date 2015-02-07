@@ -112,6 +112,19 @@ This proposal looks at the type defined for a name (which must be the first toke
     foo (Just _) true  = undefined    -- TODO: complete code
     foo (Just _) false  = undefined    -- TODO: complete code
 
+## Annotation Proposal
+
+They told you that you should write type annotations, but you're too lazy? No problem! Once your function type checks, invoke the annotation proposal thus:
+
+    ¦foo (a,b) = (b,a)
+
+The IDE will make it look like:
+
+    foo ∷ (α,β) → (β,α)
+    foo (a,b) = (b,a)
+
+Unfortunately, that doesn't work for definitions in infix form. 
+
 ## Case Expression Proposal
 
     Maybe¦
