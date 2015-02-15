@@ -60,6 +60,8 @@ An update is performed like an installation. Eclipse will recognize automaticall
   * Enable the Frege Builder again, this will add the new library to the project. 
   * Do a `Clean Build` to address compatibility issues. Afterwards you may turn on `Build Automatically` again.
 
+This is needed because the link to `fregec.jar` under _Referenced Libraries_ will still point to the previous `fregec.jar`. As of recently, the plugin checks for this and will flag errors so that you can't compile with a bad setup, which has led to numerous errors and confusion in the past.
+
 ##Usage
 
   * Review the `Preferences` -> `Frege` page. Choose colors and fonts. If there is no `Frege`
