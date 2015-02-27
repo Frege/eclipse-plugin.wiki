@@ -27,18 +27,43 @@ With the fregIDE, you can develop, build and run Frege programs. It supports the
 
 The Frege programs developed in Eclipse will not depend on any Eclipse libraries. To run them apart from Eclipse, you'll still need Frege runtime classes. You can either use the ones that come with the Eclipse plugin (they will be in a file named `fregec.jar` located somewhere below the eclipse plugin directory) or download a binary compatible JAR from the [Frege download page](https://github.com/Frege/frege/releases).
 
+### You should be able ...
+
+- to start up eclipse.
+- select the Java perspective
+- create a fresh Java project
+- create source files in the project
+
 ##Preparation
+
+### eclipse.ini
 
 Eclipse should have the following *minimum* VM settings: 
 
-`-Xmx512m -Xss4m -XX:MaxPermSize=128M`
+    -Xmx512m -Xss4m -XX:MaxPermSize=128M
 
-For more information on `MaxPermSize` see [the Eclipse FAQ](http://wiki.eclipse.org/FAQ_How_do_I_increase_the_permgen_size_available_to_Eclipse?)
 In newer versions, the `eclipse.ini` comes preconfigured with 256M, it is probably a good idea to leave it at that. And with Java8, this parameter is not needed anymore.
 
-The stack space that is normally allocated by the JVM is not enough for serious work in a functional language like Frege. Hence, we require a substantial amount of stack space with `-Xss` from the JVM. 4 megabytes are abundand, and chosen so that source files with some ten thousand lines can be compiled. 
+The stack space that is normally allocated by the JVM is not enough for serious work in a functional language like Frege. Hence, we require a substantial amount of stack space with `-Xss` from the JVM. 
+4 megabytes are abundand, and chosen so that source files with some ten thousand lines can be compiled.
+
+Here is the relevant section of my `eclipse.ini` (the last six lines):
+
+    -vmargs
+    -Dosgi.requiredJavaVersion=1.6
+    -XX:MaxPermSize=256m
+    -Xss4m
+    -Xms400m
+    -Xmx2048m
+
+For more help on configuring eclipse see [the eclipse wiki](http://wiki.eclipse.org/Eclipse.ini).
+Note that the `eclipse.ini` settings are effective only on the next start of eclipse.
+
+### Workspace
 
 The workspace should be configured to have all text files in UTF-8 encoding by default. The frege plugin currently does not support other encodings for frege source files. To compile frege files in different encodings, one needs to use the command line compiler with the `-encoding` option. However, as long as one restricts itself to ASCII, the encoding is of course immaterial.
+
+To check this setting, click `Window` in the main menu, then select `Preferences` in the sub-menu. Expand the `General` category, and select `Workspace` (the last sub-item, usually). Check the `Text file encoding` options in the lower left of the property sheet.
 
 ##Installation
 
@@ -78,6 +103,7 @@ This is needed because the link to `fregec.jar` under _Referenced Libraries_ wil
   * Code completion and content proposals (invoked normally by CTRL+Space) work the better the fewer
 errors are currently flagged. Please find the [details here]
 (https://github.com/Frege/eclipse-plugin/wiki/Content-Proposals).
+  * When you save your file (Ctrl+S), it will get compiled (unless you have turned off `Build Automatically` for the project). Check the `Problems` view for errors, warnings and hints. Most of the time when you don't have red marks in the editor window before saving, the compilation will succeed.
   * To run your program from within Eclipse, create a *Run Configuration* of type *Java Application*. The name of the main class is the module name you used in the Frege file where the `main` function you want to run is located. (For some mysterious reason, Eclipse cannot find this name, so you have to type it.) You may also need to give appropriate values for `-Xmx` and `-Xss` as *VM arguments* under the *Arguments* tab. Give the *Run Configuration* a meaningful name and run it from the Eclipse *Run* menu. Standard input and output will be done through the console view.
 
 ##Known Issues
