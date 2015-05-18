@@ -68,7 +68,7 @@ To check this setting, click `Window` in the main menu, then select `Preferences
 ##Installation
 
   * Start up Eclipse.
-  * Open the preferences page `Window` -> `Preferences`, and go to the `Install/Update` section. Open the `Available Software Sites` page and `Add...` the *Frege Update Site* with Location  `http://www.frege-lang.org/fregide/`. Close the preferences page. (This must be done upon first install of fregIDE only.)
+  * Open the preferences page `Window` -> `Preferences`, and go to the `Install/Update` section. Open the `Available Software Sites` page and `Add...` the *Frege Update Site* with Location  `http://www.frege-lang.org/fregide/` (or, if that doesn't work `https://raw.githubusercontent.com/Frege/frege.github.com/master/fregide`). Close the preferences page. (This must be done upon first install of fregIDE only.)
   * Open the installation page `Help` -> `Install New Software`
   * From the drop down list near the top of the dialog window, select the *Frege Update Site*.
   * Turn on the check box `Contact all update sites during installation to find required software`
