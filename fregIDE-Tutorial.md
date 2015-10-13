@@ -79,10 +79,25 @@ To check this setting, click `Window` in the main menu, then select `Preferences
 
 ##Update
 
+### First, try replacing the fregec.jar
+
+Most of the time you want to spare yourself the hassle of plugin-upgrading, when all you want are the latest Frege language features, bug fixes, etc.
+
+As there is little, if any, actual change in the plugin code itself anymore, you may get away with replacing the `fregec.jar`. For this, download the latest or build your own from HEAD, and copy it to 
+
+    .../plugins/frege.ide3.*/lib/
+
+while eclipse is stopped and where ... denotes your eclipse installation directory. (You may want to save the old one, in case something goes wrong.)
+
+If the new `fregec.jar` is not compatible with the eclipse plugin, you'll get strange errors in the Error Log, there is no syntax highlighting, building the project is not working, etc.
+In this case, you may restore your previous fregec.jar, or go on with updating.
+
+### If that didn't work ....
+
 An update is performed like an installation. Eclipse will recognize automatically that the plugin is updated. After Eclipse has completed and is restarted, the following must be done for each Frege Project:
 
   * In the `Project` menu, make sure `Build Automatically` is turned off.
-  * In the Package Explorer, locate the old `fregec.jar` library shown under _Referenced Libraries_, right click and select menu item ` Build Path` -> `Remove from Build Path`.
+  * In the Package Explorer, locate the old `fregec.jar` library shown under _Referenced Libraries_, right click and select menu item `Build Path` -> `Remove from Build Path`.
   * Enable the Frege Builder again, this will add the new library to the project. 
   * Do a `Clean Build` to address compatibility issues. Afterwards you may turn on `Build Automatically` again.
 
