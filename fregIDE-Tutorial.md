@@ -85,9 +85,9 @@ Most of the time you want to spare yourself the hassle of plugin-upgrading, when
 
 As there is little, if any, actual change in the plugin code itself anymore, you may get away with replacing the `fregec.jar`. For this, download the latest or build your own from HEAD, and copy it to 
 
-    .../plugins/frege.ide3.*/lib/
+    .../plugins/frege.ide_3.*/lib/
 
-while eclipse is stopped and where ... denotes your eclipse installation directory. (You may want to save the old one, in case something goes wrong.)
+while eclipse is stopped and where ... denotes your eclipse installation directory. You may want to save the old one, in case something goes wrong. (To find out the exact path of the fregec.jar your eclipse plugin is using, look under _Referenced Libraries_ in the Project Explorer.)
 
 If the new `fregec.jar` is not compatible with the eclipse plugin, you'll get strange errors in the Error Log, there is no syntax highlighting, building the project is not working, etc.
 In this case, you may restore your previous fregec.jar, or go on with updating.
