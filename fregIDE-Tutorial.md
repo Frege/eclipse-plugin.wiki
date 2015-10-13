@@ -24,6 +24,7 @@ With the fregIDE, you can develop, build and run Frege programs. It supports the
    * JRE 1.7 (no JDK required) or higher
    * Eclipse 3.7.2 (Indigo), 4.2, 4.3.2 (Kepler), 4.4.1 (Luna)
      Different versions may also work, listed ones are known to work.
+     !!! Eclipse MARS is known **NOT TO WORK** !!! (see issue #15)
 
 The Frege programs developed in Eclipse will not depend on any Eclipse libraries. To run them apart from Eclipse, you'll still need Frege runtime classes. You can either use the ones that come with the Eclipse plugin (they will be in a file named `fregec.jar` located somewhere below the eclipse plugin directory) or download a binary compatible JAR from the [Frege download page](https://github.com/Frege/frege/releases).
 
