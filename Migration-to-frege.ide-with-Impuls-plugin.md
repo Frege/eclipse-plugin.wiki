@@ -15,7 +15,7 @@ OTOH, if you have **Indigo** to **Luna** the highest supported frege.ide version
         cd ~/eclipse/mars/plugins
         rm -rf frege.ide* org.eclipse.imp.* lpg.*
 
-  * Install "Frege Development" version 3.23.356.a (or higher) from [the FregIDE update site](http://www.frege-lang.org/fregide). For this, you expand "Frege IDE Support" and tick the box on the 3.23.356.a version. No need to install anything else!
+  * Install "Frege Development" version 3.23.356.a (or higher) from [the FregIDE update site](http://www.frege-lang.org/fregide). For this, you expand "Frege IDE Support" and tick the box on the 3.23.356.a version (or higher). No need to install anything else!
   * After Eclipse has been restarted, do the following for each Frege project:
     * Open Project
     * Right click the project folder, select menu entry "Enable Frege Builder" (if there is no such entry, show the error view for messages. Resolve, if possible. Otherwise, open an Issue)
