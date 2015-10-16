@@ -10,7 +10,7 @@ OTOH, if you have **Indigo** to **Luna** the highest supported frege.ide version
     * In the project properties, disable the Frege builder
     * Close Project
   * Uninstall "Frege Development". To do this select "Help" -> "About Eclipse" from main menu. In the "About" dialog click "Installation Details". Select "Frege Development" in the list, and click button "Uninstall ...". Confirm Eclipse Restart after it is done.
-  * (Optional: clean up) Stop Eclipse and remove left-overs in plugins/ directory
+  * (Optional: Clean up your installation. You **do** have a backup, do you?) Stop Eclipse and remove left-overs in plugins/ directory
 
         cd ~/eclipse/mars/plugins
         rm -rf frege.ide* org.eclipse.imp.* lpg.*
