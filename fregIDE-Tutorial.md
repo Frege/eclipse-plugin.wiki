@@ -22,9 +22,8 @@ With the fregIDE, you can develop, build and run Frege programs. It supports the
 ##Prerequisites
 
    * JRE 1.7 (no JDK required) or higher
-   * Eclipse 3.7.2 (Indigo), 4.2, 4.3.2 (Kepler), 4.4.1 (Luna)
+   * Eclipse 4.3.2 (Kepler), 4.4.1 (Luna), 4.5 (Mars), 4.5.1 (Mars.1)
      Different versions may also work, listed ones are known to work.
-     !!! Eclipse MARS is known **NOT TO WORK** !!! (see issue #15)
 
 The Frege programs developed in Eclipse will not depend on any Eclipse libraries. To run them apart from Eclipse, you'll still need Frege runtime classes. You can either use the ones that come with the Eclipse plugin (they will be in a file named `fregec.jar` located somewhere below the eclipse plugin directory) or download a binary compatible JAR from the [Frege download page](https://github.com/Frege/frege/releases).
 
@@ -72,12 +71,15 @@ To check this setting, click `Window` in the main menu, then select `Preferences
   * Open the preferences page `Window` -> `Preferences`, and go to the `Install/Update` section. Open the `Available Software Sites` page and `Add...` the *Frege Update Site* with Location  `http://www.frege-lang.org/fregide/` (or, if that doesn't work `https://raw.githubusercontent.com/Frege/frege.github.com/master/fregide`). Close the preferences page. (This must be done upon first install of fregIDE only.)
   * Open the installation page `Help` -> `Install New Software`
   * From the drop down list near the top of the dialog window, select the *Frege Update Site*.
-  * Turn on the check box `Contact all update sites during installation to find required software`
-  * In the list box select the feature `Frege IDE Support`
+  * In the list box expand the feature `Frege IDE Support` and select the latest version of `Frege Development` 
   * Click `Next>` to start the installation and confirm a few dialogs, license agreements and warnings because of unsigned content to complete it.
   * When asked, restart Eclipse to activate the installed plugins.
 
 ##Update
+
+### Update from an earlier version (<= 3.23.343)
+
+Follow the [migration guide](Migration-to-frege.ide-with-Impuls-plugin).
 
 ### First, try replacing the fregec.jar
 
@@ -138,6 +140,7 @@ Not implemented, unsure whether we need it:
 
 Usage issues:
 
+  * When you get no syntax coloring, make sure in Windows -> Preferences -> General -> Editors -> File Associations that the file type `.fr` is associated with the "Impulse Editor". Close the editor tab and open it again.
   * When opening a Frege file, the plugin will type check the source code. This may take a few seconds, especially when Eclipse was just started up and the frege compiler code is not "warm" yet. Later on, you wont even notice.
   * When you feel that the GUI is getting too slow, you probably have several thousand lines of source code in the editor window. Time to think about modularization!
   * When editing module A that imports module B, changes in the source code of B will not be recognized until B is recompiled and the editor of A is refreshed by clicking the `Refresh` button in the task bar while A is active.
