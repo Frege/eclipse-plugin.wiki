@@ -53,7 +53,7 @@ If this actually works, including the quickcheck tests that are invoked, commit 
 
 ### Promote source code changes to eclipse
 
-Whenever you pull, or change the branch, you might want to tell eclipse that the code changed. To do that, right click the `src/` folder in the project menu and select "Refresh". The builder will take care of the changes.
+Whenever you pull, or check out another branch, you might want to tell eclipse that the code has changed. To do that, right click the `src/` folder in the project menu and select "Refresh". The builder will take care of the changes.
 
 ### Module and File names
 
@@ -64,8 +64,8 @@ While the batch compiler doesn't care much about file names, the eclipse-plugin 
 The builder is a bit sensitive with refactorings that include 
 
   * changing the module name/file name of a `.fr` file. 
-  * moving a source file to another subdirectory, even if the module name is adjusted
+  * moving a source file to another subdirectory, even if the module name was correctly adjusted
 
 If you see error messages referring to modules that should not exist anymore, it is time to clean the project, which results in a full rebuild.
 
-Also, the following happens sometimes when you start up eclipse and open an editor: There will be an error marker near the top, and the error message tells something like it couldn't find `Int` (or something like this). It seems like under mysterious circumstances eclipse just removes the classes below `bin\` that start with the configured prefix. This can only be repaired with cleaning the project.
+Also, the following happens sometimes when you start up eclipse and open an editor: There will be an error marker near the top, and the error message tells something like it couldn't find `Int` (or something like this). It seems like under mysterious circumstances eclipse just removes the classes below `bin\` that start with the configured prefix. Again, this can only be repaired through cleaning the project.
