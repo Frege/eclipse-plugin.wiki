@@ -18,15 +18,15 @@ The string before the semi-colon must be equal to the project name! This tells t
 
 This is necessary, because the build path has both the `fregec.jar` and the classes compiled withing eclipse. One of them will be first. If it is the `fregec.jar` you'll never see the changes you've made in some module. OTOH, if the `bin\` directory comes first, the compiler running on behalf of the plugin might take its classes from there, which may result in various JVM erors like "method blah-blah not found" (making it impossible to work). 
 
-After that, add a directory to the `src/` directory, right click `src/ in the project explorer, "New" -> "Folder" (**not** "Source Folder"!!!), in the dialog click "Advanced", check radio button "Link to alternate location" and browse to the `frege/` directory within your fork. For example, if you forked/cloned into `~/repos`, you want `~/repos/frege/frege`
+After that, add a directory to the `src/` directory, right click `src/` in the project explorer, "New" -> "Folder" (**not** "Source Folder"!!!), in the dialog click "Advanced", check radio button "Link to alternate location" and browse to the `frege/` directory within your fork. For example, if you forked/cloned into `~/repos`, you want `~/repos/frege/frege`
 
 Now do the same for `~/repos/frege/tests`
 
-When automatic build is turned on, eclipse will now compile everything that is there below `~/repos/frege/frege`. This is in and of itself of no value, but canot be prepended.
+When automatic build is turned on, eclipse will now compile every `.fr` file it finds below the `src/` folder. This is in and of itself of no value, but canot be avoided. Later on, it is useful. For example, when your changes break something in modules that depend on the module you are changing, you'll get the corresponding errors in the error view when you save, as everything that depends on the changed module will be recompiled.
 
 You can now make changes, browse the code, etc.
 
-Several files in below the `tests` folder will have compilation errors. Don't care.
+Several files in below the `tests/` folder will have compilation errors. Don't care.
 
 ## Tips for your workflow
 
@@ -41,7 +41,7 @@ Once your compiler changes are type checking, go back to the command line, and d
     java -jar fregec.jar -d build -O -make frege.compiler.Main   # make a compiler with your changes
 
 This should only compile the modules that you changed, and the ones that depend on them. 
-Once compilation is ok, you can do:
+Once compilation is ok, you can do test compile your test modules:
 
     java -cp build frege.compiler.Main tests/comp/Yourtest.fr    # compile your test cases
 
@@ -49,4 +49,21 @@ If you think you're done,
 
     make fregec.jar
 
-If this actually works, including the quickcheck tests that are invoked, create your pull reuqest.
+If this actually works, including the quickcheck tests that are invoked, commit your changes, push and create your pull reuqest.
+
+### Promote source code changes to eclipse
+
+Whenever you pull, or change the branch, you might want to tell eclipse that the code changed. To do that, right click the `src/` folder in the project menu and select "Refresh". The builder will take care of the changes.
+
+### Module and File names
+
+While the batch compiler doesn't care much about file names, the eclipse-plugin builder will go wrong if the module name does not match the source file path and base name. On case sensitive file systems, a module like `foo.bar.Baz` must live in a file whose path relative to the `src/` directory is `foo/bar/Baz.fr`.
+
+### When the builder is out of luck
+
+The builder is a bit sensitive with refactorings that include 
+
+  * changing the module name/file name of a `.fr` file. 
+  * moving a source file to another subdirectory, even if the module name is adjusted
+
+If you see error messages referring to modules that should not exist anymore, it is time to clean the project, which results in a full rebuild.
