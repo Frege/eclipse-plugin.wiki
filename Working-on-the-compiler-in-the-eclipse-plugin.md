@@ -67,3 +67,5 @@ The builder is a bit sensitive with refactorings that include
   * moving a source file to another subdirectory, even if the module name is adjusted
 
 If you see error messages referring to modules that should not exist anymore, it is time to clean the project, which results in a full rebuild.
+
+Also, the following happens sometimes when you start up eclipse and open an editor: There will be an error marker near the top, and the error message tells something like it couldn't find `Int` (or something like this). It seems like under mysterious circumstances eclipse just removes the classes below `bin\` that start with the configured prefix. This can only be repaired with cleaning the project.
