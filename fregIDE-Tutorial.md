@@ -71,7 +71,8 @@ To check this setting, click `Window` in the main menu, then select `Preferences
   * Open the preferences page `Window` -> `Preferences`, and go to the `Install/Update` section. Open the `Available Software Sites` page and `Add...` the *Frege Update Site* with Location  `http://www.frege-lang.org/fregide/` (or, if that doesn't work `https://raw.githubusercontent.com/Frege/frege.github.com/master/fregide`). Close the preferences page. (This must be done upon first install of fregIDE only.)
   * Open the installation page `Help` -> `Install New Software`
   * From the drop down list near the top of the dialog window, select the *Frege Update Site*.
-  * In the list box expand the feature `Frege IDE Support` and select the latest version of `Frege Development` 
+  * In the list box expand the category `Frege IDE Support` and select the latest version of `Frege Development`
+  Do **not** use items from any other category, unless advised otherwise.  
   * Click `Next>` to start the installation and confirm a few dialogs, license agreements and warnings because of unsigned content to complete it.
   * When asked, restart Eclipse to activate the installed plugins.
 
