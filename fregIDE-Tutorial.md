@@ -1,6 +1,6 @@
 This tutorial will walk you through the installation and initial project set-up.
 
-##Introduction
+## Introduction
 
 The Eclipse plugin that supports Frege is called *fregIDE*. Don't ask how to pronounce that!
 
@@ -19,10 +19,10 @@ With the fregIDE, you can develop, build and run Frege programs. It supports the
   * Compilation populates the problem view with errors, warnings and hints and the editor with persistent markers.
   * Run programs through JDT Run Configurations. (Create a run configuration for a `Java Application`)
 
-##Prerequisites
+## Prerequisites
 
-   * JRE 1.7 (no JDK required) or higher
-   * Eclipse 4.3.2 (Kepler), 4.4.1 (Luna), 4.5 (Mars), 4.5.1 (Mars.1)
+   * JRE 1.8 (no JDK required) or higher
+   * Eclipse 4.3.2 (Kepler), 4.4.1 (Luna), 4.5 (Mars), 4.5.1 (Mars.1), 4.7.2 (Oxygen.2) 
      Different versions may also work, listed ones are known to work.
 
 The Frege programs developed in Eclipse will not depend on any Eclipse libraries. To run them apart from Eclipse, you'll still need Frege runtime classes. You can either use the ones that come with the Eclipse plugin (they will be in a file named `fregec.jar` located somewhere below the eclipse plugin directory) or download a binary compatible JAR from the [Frege download page](https://github.com/Frege/frege/releases).
@@ -34,15 +34,14 @@ The Frege programs developed in Eclipse will not depend on any Eclipse libraries
 - create a fresh Java project
 - create source files in the project
 
-##Preparation
+## Preparation
 
 ### eclipse.ini
 
 Eclipse should have the following *minimum* VM settings: 
 
-    -Xmx512m -Xss4m -XX:MaxPermSize=128M
+    -Xmx512m -Xss4m
 
-In newer versions, the `eclipse.ini` comes preconfigured with 256M, it is probably a good idea to leave it at that. And with Java8, this parameter is not needed anymore.
 
 The stack space that is normally allocated by the JVM is not enough for serious work in a functional language like Frege. Hence, we require a substantial amount of stack space with `-Xss` from the JVM. 
 4 megabytes are abundand, and chosen so that source files with some ten thousand lines can be compiled.
@@ -50,8 +49,7 @@ The stack space that is normally allocated by the JVM is not enough for serious 
 Here is the relevant section of my `eclipse.ini` (the last six lines):
 
     -vmargs
-    -Dosgi.requiredJavaVersion=1.6
-    -XX:MaxPermSize=256m
+    -Dosgi.requiredJavaVersion=1.8
     -Xss4m
     -Xms400m
     -Xmx2048m
@@ -65,7 +63,7 @@ The workspace should be configured to have all text files in UTF-8 encoding by d
 
 To check this setting, click `Window` in the main menu, then select `Preferences` in the sub-menu. Expand the `General` category, and select `Workspace` (the last sub-item, usually). Check the `Text file encoding` options in the lower left of the property sheet.
 
-##Installation
+## Installation
 
   * Start up Eclipse.
   * Open the preferences page `Window` -> `Preferences`, and go to the `Install/Update` section. Open the `Available Software Sites` page and `Add...` the *Frege Update Site* with Location  `http://www.frege-lang.org/fregide/` (or, if that doesn't work `https://raw.githubusercontent.com/Frege/frege.github.com/master/fregide`). Close the preferences page. (This must be done upon first install of fregIDE only.)
@@ -76,7 +74,7 @@ To check this setting, click `Window` in the main menu, then select `Preferences
   * Click `Next>` to start the installation and confirm a few dialogs, license agreements and warnings because of unsigned content to complete it.
   * When asked, restart Eclipse to activate the installed plugins.
 
-##Update
+## Update
 
 ### Update from an earlier version (<= 3.23.343)
 
@@ -106,10 +104,10 @@ An update is performed like an installation. Eclipse will recognize automaticall
 
 This is needed because the link to `fregec.jar` under _Referenced Libraries_ will still point to the previous `fregec.jar`. As of recently, the plugin checks for this and will flag errors so that you can't compile with a bad setup, which has led to numerous errors and confusion in the past.
 
-##Usage
+## Usage
 
   * Review the `Preferences` -> `Frege` page. Choose colors and fonts. If there is no `Frege`
-    preferences page, your Eclipse instance most probably does not run with Java 1.7 or there
+    preferences page, your Eclipse instance most probably does not run with Java >= 1.8 or there
     were errors during installation of the Frege IDE.
   * Create a Java project. 
   * From the context menu of the project, select `Enable Frege Builder`. This will add the ` fregec.jar`  to the _Referenced Libraries_ of the project and enable the builder for Frege files. 
@@ -118,18 +116,17 @@ This is needed because the link to `fregec.jar` under _Referenced Libraries_ wil
 
   The `fregec.jar` that comes with the fregIDE can also be used from the commandline.
 
-  * Create a source file with extension `.fr` and begin editing. Please make sure you don't mix [tabs and spaces](https://github.com/Frege/eclipse-plugin/wiki/Beware-of-Tabs).
+  * Create a source file (New File) with extension `.fr` and begin editing. Please make sure you don't mix [tabs and spaces](https://github.com/Frege/eclipse-plugin/wiki/Beware-of-Tabs).
   * Code completion and content proposals (invoked normally by CTRL+Space) work the better the fewer
 errors are currently flagged. Please find the [details here]
 (https://github.com/Frege/eclipse-plugin/wiki/Content-Proposals).
   * When you save your file (Ctrl+S), it will get compiled (unless you have turned off `Build Automatically` for the project). Check the `Problems` view for errors, warnings and hints. Most of the time when you don't have red marks in the editor window before saving, the compilation will succeed.
   * To run your program from within Eclipse, create a *Run Configuration* of type *Java Application*. The name of the main class is the module name you used in the Frege file where the `main` function you want to run is located. (For some mysterious reason, Eclipse cannot find this name, so you have to type it.) You may also need to give appropriate values for `-Xmx` and `-Xss` as *VM arguments* under the *Arguments* tab. Give the *Run Configuration* a meaningful name and run it from the Eclipse *Run* menu. Standard input and output will be done through the console view.
 
-##Known Issues
+## Known Issues
 
 Not yet implemented, but planned:
 
-  * more Editor Actions (maybe "Insert Type Signature(s)")
   * QuickCheck support
   * Interpreter ("scrapbook")
 
