@@ -97,7 +97,7 @@ In this case, you may restore your previous fregec.jar, or go on with updating.
 
 An update is performed like an installation. Eclipse will recognize automatically that the plugin is updated. After Eclipse has completed and is restarted, the following must be done for each Frege Project:
 
-  * *before the update* In the `Project` menu, make sure `Build Automatically` is turned off.
+  * **before the update** In the `Project` menu, make sure `Build Automatically` is turned off.
   * In the Package Explorer, locate the old `fregec.jar` library shown under _Referenced Libraries_, right click and select menu item `Build Path` -> `Remove from Build Path`.
   * Enable the Frege Builder again, this will add the new library to the project. 
   * Do a `Clean Build` to address compatibility issues. Afterwards you may turn on `Build Automatically` again.
@@ -141,3 +141,4 @@ Usage issues:
   * When opening a Frege file, the plugin will type check the source code. This may take a few seconds, especially when Eclipse was just started up and the frege compiler code is not "warm" yet. Later on, you wont even notice.
   * When you feel that the GUI is getting too slow, you probably have several thousand lines of source code in the editor window. Time to think about modularization!
   * When editing module A that imports module B, changes in the source code of B will not be recognized until B is recompiled and the editor of A is refreshed by clicking the `Refresh` button in the task bar while A is active.
+  * Sometimes, it happens that some error markers persist even if you did correct everything. This is especially an issue with Build Path problems (i.e. wrong fregec.jar, etc.). If nothing else helps, open Navigator View, go to the output directory (most often `bin/`), refresh it and then delete everything beneath. Restart Eclipse and do a clean build.
