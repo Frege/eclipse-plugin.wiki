@@ -97,7 +97,7 @@ In this case, you may restore your previous fregec.jar, or go on with updating.
 
 An update is performed like an installation. Eclipse will recognize automatically that the plugin is updated. After Eclipse has completed and is restarted, the following must be done for each Frege Project:
 
-  * In the `Project` menu, make sure `Build Automatically` is turned off.
+  * *before the update* In the `Project` menu, make sure `Build Automatically` is turned off.
   * In the Package Explorer, locate the old `fregec.jar` library shown under _Referenced Libraries_, right click and select menu item `Build Path` -> `Remove from Build Path`.
   * Enable the Frege Builder again, this will add the new library to the project. 
   * Do a `Clean Build` to address compatibility issues. Afterwards you may turn on `Build Automatically` again.
@@ -118,8 +118,7 @@ This is needed because the link to `fregec.jar` under _Referenced Libraries_ wil
 
   * Create a source file (New File) with extension `.fr` and begin editing. Please make sure you don't mix [tabs and spaces](https://github.com/Frege/eclipse-plugin/wiki/Beware-of-Tabs).
   * Code completion and content proposals (invoked normally by CTRL+Space) work the better the fewer
-errors are currently flagged. Please find the [details here]
-(https://github.com/Frege/eclipse-plugin/wiki/Content-Proposals).
+errors are currently flagged. Please find the [details here](https://github.com/Frege/eclipse-plugin/wiki/Content-Proposals).
   * When you save your file (Ctrl+S), it will get compiled (unless you have turned off `Build Automatically` for the project). Check the `Problems` view for errors, warnings and hints. Most of the time when you don't have red marks in the editor window before saving, the compilation will succeed.
   * To run your program from within Eclipse, create a *Run Configuration* of type *Java Application*. The name of the main class is the module name you used in the Frege file where the `main` function you want to run is located. (For some mysterious reason, Eclipse cannot find this name, so you have to type it.) You may also need to give appropriate values for `-Xmx` and `-Xss` as *VM arguments* under the *Arguments* tab. Give the *Run Configuration* a meaningful name and run it from the Eclipse *Run* menu. Standard input and output will be done through the console view.
 
